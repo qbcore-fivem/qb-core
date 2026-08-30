@@ -90,6 +90,7 @@ function Player:SetJob(job, grade)
     end
     if not self.Offline then
         self:UpdateClient('job', self.PlayerData.job)
+        TriggerClientEvent('QBCore:Client:OnJobUpdate', self.PlayerData.source, self.PlayerData.job)
     end
     return true
 end
@@ -117,6 +118,7 @@ function Player:SetGang(gang, grade)
     end
     if not self.Offline then
         self:UpdateClient('gang', self.PlayerData.gang)
+        TriggerClientEvent('QBCore:Client:OnGangUpdate', self.PlayerData.source, self.PlayerData.gang)
     end
     return true
 end
