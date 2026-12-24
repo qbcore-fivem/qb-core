@@ -312,8 +312,8 @@ local function applyDefaults(playerData, defaults)
         elseif type(value) == 'table' then
             playerData[key] = playerData[key] or {}
             applyDefaults(playerData[key], value)
-        else
-            playerData[key] = playerData[key] or value
+        elseif playerData[key] == nil then
+            playerData[key] = value
         end
     end
 end
