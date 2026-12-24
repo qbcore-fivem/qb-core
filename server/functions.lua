@@ -417,7 +417,7 @@ function PaycheckInterval()
                 local gradeData = jobData and jobData['grades'][tostring(Player.PlayerData.job.grade.level)]
                 local payment = gradeData and gradeData.payment
                 if not payment then payment = Player.PlayerData.job.payment end
-                if Player.PlayerData.job and payment > 0 and (QBCore.Shared.Jobs[Player.PlayerData.job.name].offDutyPay or Player.PlayerData.job.onduty) then
+                if jobData and payment and payment > 0 and (jobData.offDutyPay or Player.PlayerData.job.onduty) then
                     if QBCore.Config.Money.PayCheckSociety then
                         local account = exports['qb-banking']:GetAccountBalance(Player.PlayerData.job.name)
                         if account ~= 0 then
